@@ -141,8 +141,9 @@ def get_options():
         options_chain = {} #initialise an empty dictionary for the options chain
 
         for exp in expirations[:2]: #fetch only the first two expiration dates for efficiency
-            calls = stock.option_chain(exp).calls.fillna(0) #get the call options and fill NaN values with 0
-            puts = stock.option_chain(exp).puts.fillna(0) #get the put options and fill NaN values with 0
+            chain = stock.option_chain(exp) #get the option chain once per expiration
+            calls = chain.calls.fillna(0) #get the call options and fill NaN values with 0
+            puts = chain.puts.fillna(0) #get the put options and fill NaN values with 0
             options_chain[exp] = {
                 "calls": calls.to_dict(orient="records"),
                 "puts": puts.to_dict(orient="records")
